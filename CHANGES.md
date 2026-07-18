@@ -1,5 +1,29 @@
 # Changes
 
+## 2026-07-18 - P1 - Observe the no-network suite gating, not just existing
+
+- Summary: `make check` proved the pytest suite existed but never that it still
+  gated. Every constraint on the suite was a substring pin over source text, and
+  the one mutation harness ran only the static baseline against its mutants, so
+  nothing observed pytest rejecting a defect.
+- Files: added `scripts/test-suite-gating.py`, wired it into the Makefile `test`
+  target and the byte-exact `EXPECTED_MAKEFILE` pin, pinned its mutations and
+  diagnostics, added a closed-world pytest-configuration check, and recorded the
+  plan.
+- Tests: three planted defects each pass the static baseline at exit 0 while
+  failing pytest, proving only a live assertion rejects them; the harness rejects
+  a hostile `conftest.py` outcome-discarding neuter, a `pytest.ini` deselect, and
+  an in-test `pytest.raises` rebind, all of which previously passed `make check`
+  at exit 0 with a real defect shipping; 222 tests pass on the clean tree with
+  the exact Python 3.12 test lock.
+- Findings: a root `conftest.py` whose `pytest_runtest_call` hookwrapper discards
+  outcomes reported the same `222 passed` as the clean tree while cache
+  validation was removed entirely, and `make check` exited 0. Pinning test names
+  and assertion literals pins the appearance of verification; only a planted
+  defect that requires the suite to fail detects a suite that asserts nothing.
+- Blockers: none.
+- Next action: none; the live control runs in the existing `make check` path.
+
 ## 2026-06-26 14:58 PDT - P1 - Bind clustering cache file ownership
 
 - Summary: rejected symbolic-link, hard-link, and path-swap aliases when
