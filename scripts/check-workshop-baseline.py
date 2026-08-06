@@ -34,6 +34,7 @@ run:
 test:
 \tcd "$(ROOT)" && PYTHONDONTWRITEBYTECODE=1 $(PYTHON) -m pytest -q test_app.py test_crawler.py test_embedding_cache.py
 \tcd "$(ROOT)" && PYTHONDONTWRITEBYTECODE=1 $(PYTHON) scripts/test-embedding-cache-mutations.py
+\tcd "$(ROOT)" && PYTHONDONTWRITEBYTECODE=1 $(PYTHON) scripts/test-suite-gating.py
 
 static-check:
 \tPYTHONDONTWRITEBYTECODE=1 $(PYTHON) "$(ROOT)/scripts/check-workshop-baseline.py"
@@ -94,6 +95,7 @@ FINETUNING_RETRY_PLAN = "docs/plans/2026-06-16-finetuning-rate-limit-retry.md"
 STARLETTE_LOCK_PLAN = "docs/plans/2026-06-16-starlette-lock-floor-reproducibility.md"
 SAFE_JSON_FIXTURE_PLAN = "docs/plans/2026-06-16-safe-json-embedding-fixtures.md"
 CRAWLER_SSRF_PLAN = "docs/plans/2026-06-19-crawler-ssrf-boundary.md"
+SUITE_GATING_PLAN = "docs/plans/2026-07-18-live-suite-gating.md"
 REQUIRED = [
     ".github/CODEOWNERS",
     ".github/workflows/check.yml",
@@ -139,6 +141,7 @@ REQUIRED = [
     STARLETTE_LOCK_PLAN,
     SAFE_JSON_FIXTURE_PLAN,
     CRAWLER_SSRF_PLAN,
+    SUITE_GATING_PLAN,
     "docs/openai-api-compatibility.md",
     CI_PLAN,
     "docs/plans/2026-06-09-make-gate-aliases.md",
@@ -153,6 +156,7 @@ REQUIRED = [
     "scripts/check-workshop-baseline.py",
     "scripts/test-makefile-root.py",
     "scripts/test-embedding-cache-mutations.py",
+    "scripts/test-suite-gating.py",
     "test_app.py",
     "test_embedding_cache.py",
     "test_embeddings.json",
@@ -750,6 +754,39 @@ def main():
     ]:
         if phrase not in cache_mutations:
             failures.append(f"embedding cache mutation suite must retain {phrase}")
+
+    suite_gating = read("scripts/test-suite-gating.py")
+    for phrase in [
+        '"cache-load-validation"',
+        '"cosine-vector-validation"',
+        '"ipv4-public-address-boundary"',
+        '"test_embedding_cache_rejects_malformed_or_invalid_data"',
+        '"test_vector_math_rejects_invalid_values"',
+        '"test_crawler_rejects_every_iana_non_global_special_range"',
+        "unmodified gating fixture must pass pytest for ",
+        "mutation survived a live assertion: ",
+        "Suite gating tests passed for ",
+    ]:
+        if phrase not in suite_gating:
+            failures.append(f"live suite gating harness must retain {phrase}")
+
+    # The static baseline can only prove that text is present. Nothing above can
+    # prove the pytest suite still evaluates its assertions, so a root conftest.py
+    # or pytest configuration file could neuter every test while keeping each
+    # pinned literal byte-identical. scripts/test-suite-gating.py proves gating
+    # live; this closed-world check keeps the neuter surfaces declared rather
+    # than silently introduced.
+    pytest_configuration_files = sorted(
+        path.name
+        for path in ROOT.iterdir()
+        if path.is_file()
+        and path.name in {"conftest.py", "pytest.ini", "pyproject.toml", "setup.cfg", "tox.ini"}
+    )
+    if pytest_configuration_files:
+        failures.append(
+            "pytest collection and assertion behavior must not be altered by "
+            "undeclared configuration: " + ", ".join(pytest_configuration_files)
+        )
 
     pipfile = read("Pipfile").replace(" ", "")
     for package in [
@@ -1385,6 +1422,23 @@ def main():
     ]:
         if evidence not in compatibility_verification:
             failures.append(f"OpenAI API compatibility verification must record {evidence}")
+
+    suite_gating_plan = read(SUITE_GATING_PLAN)
+    suite_gating_status = re.findall(r"(?mi)^status:\s*(.+?)\s*$", suite_gating_plan)
+    suite_gating_verification = markdown_section(suite_gating_plan, "Verification Completed")
+    for phrase in [
+        "222-test no-network suite",
+        "only a live assertion rejects",
+        "conftest.py",
+        "pytest.ini",
+        "clean-tree control",
+    ]:
+        if phrase not in suite_gating_verification:
+            failures.append(f"live suite gating verification must record {phrase}")
+    if (suite_gating_status != ["completed"] or
+            re.search(r"(?i)\b(?:pending|todo|tbd|not run|to be recorded)\b",
+                      suite_gating_verification)):
+        failures.append("live suite gating plan must record completed verification")
 
     try:
         ET.parse(ROOT / "docs/readme-overview.svg")
