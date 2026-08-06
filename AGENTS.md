@@ -80,6 +80,10 @@
 - Keep the Starlette resolver floor in `requirements.in` synchronized with the
   reviewed 1.3.1 application-lock security pin, and keep lock generation on
   the Makefile's public-PyPI lock and audit contract.
+- Keep the GitPython resolver floor in `requirements.in` synchronized with the
+  reviewed 3.1.58 application-lock security pin. Streamlit's own
+  `gitpython<4,>=3.0.7` range is too loose to hold the advisory floor on its
+  own, and the pin is mirrored in the static baseline's reviewed direct graph.
 
 ## Agent workflow
 

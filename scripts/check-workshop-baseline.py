@@ -475,6 +475,7 @@ def main():
     }
     expected_direct_requirements = {
         "beautifulsoup4==4.14.3",
+        "gitpython==3.1.58",
         "langchain-text-splitters==1.1.2",
         "langsmith==0.8.18",
         "matplotlib==3.10.9",

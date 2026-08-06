@@ -79,6 +79,9 @@ Helpful reports include:
 - The Starlette resolver floor must remain explicit in `requirements.in` so
   lock regeneration and audits through the Makefile's public-PyPI contract
   retain and verify 1.3.1 regardless of caller index configuration.
+- The GitPython resolver floor must remain explicit in `requirements.in` for
+  the same reason: Streamlit only requires `gitpython<4,>=3.0.7`, so without an
+  explicit floor a regenerated lock may resolve back to an affected release.
 
 ## Service and API Notes
 
@@ -94,6 +97,11 @@ Both generated dependency locks must keep `aiohttp` at 3.14.1 or newer because
 3.14.0 is affected by multiple request-processing advisories.
 The application lock must also keep `starlette` at 1.3.1 or newer because
 1.2.1 is affected by request-processing advisories.
+The application lock must keep `gitpython` at 3.1.57 or newer because 3.1.56
+and earlier are affected by GHSA-3f7w-8rr8-f37f, which forwards unguarded git
+options through `IndexFile.checkout()` and `TagReference.create()` and enables
+arbitrary file overwrite and arbitrary file read; 3.1.50 was additionally
+affected by eleven further reviewed advisories.
 Both locks must keep `langsmith` at 0.8.18 or newer, and the verification lock
 must keep `msgpack` at 1.2.1 or newer, because earlier versions contain
 reviewed security advisories.

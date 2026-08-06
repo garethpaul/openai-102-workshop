@@ -21,6 +21,13 @@
 
 ## Unreleased
 
+- Raised the application lock's `gitpython` pin from 3.1.50 to 3.1.58,
+  clearing GHSA-3f7w-8rr8-f37f (high; unguarded git option forwarding in
+  `IndexFile.checkout()` and `TagReference.create()` enabling arbitrary file
+  overwrite and arbitrary file read) along with eleven further advisories that
+  affected 3.1.50. Added an explicit reviewed resolver floor in
+  `requirements.in` because Streamlit's `gitpython<4,>=3.0.7` range would
+  otherwise let regeneration resolve back to an affected release.
 - Made absolute Makefile verification safe for spaces and apostrophes,
   ignored caller-provided `ROOT` values, and rejected command-line or
   environment `MAKEFILE_LIST` injection before workshop gates run.

@@ -1,5 +1,7 @@
 # Direct application dependencies for Python 3.12.
 beautifulsoup4==4.14.3
+# Reviewed transitive security floor required by Streamlit.
+gitpython==3.1.58
 langchain-text-splitters==1.1.2
 # Reviewed transitive security floor required by langchain-core.
 langsmith==0.8.18
