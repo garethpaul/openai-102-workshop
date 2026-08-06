@@ -21,6 +21,18 @@
 
 ## Unreleased
 
+- Raised the application lock to `gitpython==3.1.58` from 3.1.50, clearing
+  GHSA-3f7w-8rr8-f37f (high; unguarded git option forwarding in
+  `IndexFile.checkout()` and `TagReference.create()` enabling arbitrary file
+  overwrite and arbitrary file read) along with eleven further advisories that
+  affected 3.1.50. Added an explicit reviewed resolver floor in
+  `requirements.in` because Streamlit's `gitpython<4,>=3.0.7` range would
+  otherwise let regeneration resolve back to an affected release.
+- Cleared the remaining audited advisories by raising both locks to
+  `aiohttp==3.14.3` and the application lock to `pillow==12.3.0` and
+  `setuptools==83.0.0`, each as an explicit reviewed resolver floor. `make
+  audit` now reports no known vulnerabilities on either lock, down from
+  thirty-five findings across four packages.
 - Made absolute Makefile verification safe for spaces and apostrophes,
   ignored caller-provided `ROOT` values, and rejected command-line or
   environment `MAKEFILE_LIST` injection before workshop gates run.
