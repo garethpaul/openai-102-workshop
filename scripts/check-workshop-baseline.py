@@ -474,6 +474,7 @@ def main():
         if line and not line.startswith("#")
     }
     expected_direct_requirements = {
+        "aiohttp==3.14.3",
         "beautifulsoup4==4.14.3",
         "gitpython==3.1.58",
         "langchain-text-splitters==1.1.2",
@@ -482,9 +483,11 @@ def main():
         "numpy==2.4.6",
         "openai==0.28.1",
         "pandas==3.0.3",
+        "pillow==12.3.0",
         "requests==2.34.2",
         "scikit-learn==1.9.0",
         "seaborn==0.13.2",
+        "setuptools==83.0.0",
         "spacy==3.8.14",
         "starlette==1.3.1",
         "streamlit==1.58.0",
@@ -498,6 +501,7 @@ def main():
         if line and not line.startswith("#")
     }
     expected_direct_test_requirements = {
+        "aiohttp==3.14.3",
         "langchain-text-splitters==1.1.2",
         "langsmith==0.8.18",
         "msgpack==1.2.1",
@@ -531,7 +535,7 @@ def main():
             failures.append(f"{lock_name} must hash every exact generated pin")
         if "--python-version 3.12 --universal --generate-hashes" not in lock:
             failures.append(f"{lock_name} must record the hash-generating Python 3.12 universal compile contract")
-        if "aiohttp==3.14.1" not in lock or "aiohttp==3.14.0" in lock:
+        if "aiohttp==3.14.3" not in lock or "aiohttp==3.14.1" in lock:
             failures.append(f"{lock_name} must retain the reviewed aiohttp security update")
         if "langsmith==0.8.18" not in lock or "langsmith==0.8.9" in lock:
             failures.append(f"{lock_name} must retain the reviewed langsmith security update")
@@ -549,9 +553,19 @@ def main():
         failures.append("requirements.txt must retain the reviewed starlette security update")
 
     for document, phrases in {
-        "README.md": ["aiohttp==3.14.1", "starlette==1.3.1", "langsmith==0.8.18", "msgpack==1.2.1"],
-        "SECURITY.md": ["`aiohttp` at 3.14.1", "`starlette` at 1.3.1", "`langsmith` at 0.8.18", "`msgpack` at 1.2.1"],
-        "CHANGES.md": ["`aiohttp==3.14.1`", "`starlette==1.3.1`", "`langsmith==0.8.18`", "`msgpack==1.2.1`"],
+        "README.md": [
+            "aiohttp==3.14.3", "starlette==1.3.1", "langsmith==0.8.18", "msgpack==1.2.1",
+            "gitpython==3.1.58", "pillow==12.3.0", "setuptools==83.0.0",
+        ],
+        "SECURITY.md": [
+            "`aiohttp` at 3.14.3", "`starlette` at 1.3.1", "`langsmith` at 0.8.18",
+            "`msgpack` at 1.2.1", "`gitpython` at 3.1.58", "`pillow` at 12.3.0",
+            "`setuptools` at 83.0.0",
+        ],
+        "CHANGES.md": [
+            "`aiohttp==3.14.3`", "`starlette==1.3.1`", "`langsmith==0.8.18`", "`msgpack==1.2.1`",
+            "`gitpython==3.1.58`", "`pillow==12.3.0`", "`setuptools==83.0.0`",
+        ],
     }.items():
         content = read(document)
         for phrase in phrases:

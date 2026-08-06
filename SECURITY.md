@@ -93,15 +93,19 @@ or lesson code that sends data to APIs outside the visible exercise.
 Safe JSON embedding fixtures must fail closed on missing, malformed, non-UTF-8,
 or non-array data before nearest-neighbor training; active lessons and builds
 must not download or deserialize pickle fixtures.
-Both generated dependency locks must keep `aiohttp` at 3.14.1 or newer because
-3.14.0 is affected by multiple request-processing advisories.
+Both generated dependency locks must keep `aiohttp` at 3.14.3 or newer because
+3.14.2 and earlier are affected by multiple request-processing advisories.
 The application lock must also keep `starlette` at 1.3.1 or newer because
 1.2.1 is affected by request-processing advisories.
-The application lock must keep `gitpython` at 3.1.57 or newer because 3.1.56
+The application lock must keep `gitpython` at 3.1.58 or newer because 3.1.56
 and earlier are affected by GHSA-3f7w-8rr8-f37f, which forwards unguarded git
 options through `IndexFile.checkout()` and `TagReference.create()` and enables
 arbitrary file overwrite and arbitrary file read; 3.1.50 was additionally
 affected by eleven further reviewed advisories.
+The application lock must keep `pillow` at 12.3.0 or newer because earlier
+versions contain reviewed image-processing advisories.
+The application lock must keep `setuptools` at 83.0.0 or newer because earlier
+versions contain reviewed packaging advisories.
 Both locks must keep `langsmith` at 0.8.18 or newer, and the verification lock
 must keep `msgpack` at 1.2.1 or newer, because earlier versions contain
 reviewed security advisories.
