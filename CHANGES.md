@@ -21,6 +21,10 @@
 
 ## Unreleased
 
+- Updated both locks to `langsmith==0.18.2`, replacing the transitive
+  `orjson` dependency with `meteorjson` on CPython. The baseline rejects
+  any return of `orjson` to either lock (CVE-2026-120506).
+
 - Raised the application lock to `gitpython==3.1.58` from 3.1.50, clearing
   GHSA-3f7w-8rr8-f37f (high; unguarded git option forwarding in
   `IndexFile.checkout()` and `TagReference.create()` enabling arbitrary file

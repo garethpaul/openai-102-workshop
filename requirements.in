@@ -5,8 +5,8 @@ beautifulsoup4==4.14.3
 # Reviewed transitive security floor required by Streamlit.
 gitpython==3.1.58
 langchain-text-splitters==1.1.2
-# Reviewed transitive security floor required by langchain-core.
-langsmith==0.8.18
+# LangChain needs LangSmith. Use the release line that replaced orjson.
+langsmith==0.18.2
 matplotlib==3.10.9
 numpy==2.4.6
 openai==0.28.1

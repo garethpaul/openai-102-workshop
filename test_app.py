@@ -655,13 +655,24 @@ def test_new_transitive_security_floors_are_resolver_inputs():
     with open("scripts/check-workshop-baseline.py", encoding="utf-8") as file:
         checker = file.read()
 
-    assert "langsmith==0.8.18" in application_inputs
-    assert "langsmith==0.8.18" in test_inputs
+    assert "langsmith==0.18.2" in application_inputs
+    assert "langsmith==0.18.2" in test_inputs
     assert "msgpack==1.2.1" in test_inputs
-    assert checker.count('"langsmith==0.8.18",') >= 2
+    assert checker.count('"langsmith==0.18.2",') >= 2
     assert '"msgpack==1.2.1",' in checker
     assert '"langsmith==0.8.9"' in checker
     assert '"msgpack==1.1.2"' in checker
+
+
+@pytest.mark.parametrize("filename", ["requirements.txt", "requirements-test.txt"])
+def test_langsmith_lock_excludes_orjson(filename):
+    packages = {
+        line.split("==", 1)[0].lower()
+        for line in Path(filename).read_text(encoding="utf-8").splitlines()
+        if "==" in line and not line.startswith((" ", "#"))
+    }
+    assert "langsmith" in packages
+    assert "orjson" not in packages
 
 
 def test_exact_locks_are_audited_without_dependency_resolution():

@@ -478,7 +478,7 @@ def main():
         "beautifulsoup4==4.14.3",
         "gitpython==3.1.58",
         "langchain-text-splitters==1.1.2",
-        "langsmith==0.8.18",
+        "langsmith==0.18.2",
         "matplotlib==3.10.9",
         "numpy==2.4.6",
         "openai==0.28.1",
@@ -503,7 +503,7 @@ def main():
     expected_direct_test_requirements = {
         "aiohttp==3.14.3",
         "langchain-text-splitters==1.1.2",
-        "langsmith==0.8.18",
+        "langsmith==0.18.2",
         "msgpack==1.2.1",
         "numpy==2.4.6",
         "openai==0.28.1",
@@ -537,8 +537,10 @@ def main():
             failures.append(f"{lock_name} must record the hash-generating Python 3.12 universal compile contract")
         if "aiohttp==3.14.3" not in lock or "aiohttp==3.14.1" in lock:
             failures.append(f"{lock_name} must retain the reviewed aiohttp security update")
-        if "langsmith==0.8.18" not in lock or "langsmith==0.8.9" in lock:
+        if "langsmith==0.18.2" not in lock or "langsmith==0.8.9" in lock:
             failures.append(f"{lock_name} must retain the reviewed langsmith security update")
+        if re.search(r"^orjson==", lock, re.MULTILINE | re.IGNORECASE):
+            failures.append(f"{lock_name} must not reintroduce orjson (CVE-2026-120506)")
 
     if "msgpack==1.2.1" not in test_lock or "msgpack==1.1.2" in test_lock:
         failures.append("requirements-test.txt must retain the reviewed msgpack security update")
@@ -554,16 +556,16 @@ def main():
 
     for document, phrases in {
         "README.md": [
-            "aiohttp==3.14.3", "starlette==1.3.1", "langsmith==0.8.18", "msgpack==1.2.1",
+            "aiohttp==3.14.3", "starlette==1.3.1", "langsmith==0.18.2", "msgpack==1.2.1",
             "gitpython==3.1.58", "pillow==12.3.0", "setuptools==83.0.0",
         ],
         "SECURITY.md": [
-            "`aiohttp` at 3.14.3", "`starlette` at 1.3.1", "`langsmith` at 0.8.18",
+            "`aiohttp` at 3.14.3", "`starlette` at 1.3.1", "`langsmith` at 0.18.2",
             "`msgpack` at 1.2.1", "`gitpython` at 3.1.58", "`pillow` at 12.3.0",
             "`setuptools` at 83.0.0",
         ],
         "CHANGES.md": [
-            "`aiohttp==3.14.3`", "`starlette==1.3.1`", "`langsmith==0.8.18`", "`msgpack==1.2.1`",
+            "`aiohttp==3.14.3`", "`starlette==1.3.1`", "`langsmith==0.18.2`", "`msgpack==1.2.1`",
             "`gitpython==3.1.58`", "`pillow==12.3.0`", "`setuptools==83.0.0`",
         ],
     }.items():

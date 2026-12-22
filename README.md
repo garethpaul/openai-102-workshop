@@ -85,10 +85,11 @@ The setup commands above are derived from repository files. Legacy mobile, Pytho
   their universal dependency graphs. Hosted application validation separately
   installs the full application lock and runs `pip check`.
 - Both generated locks retain the reviewed `aiohttp==3.14.3` and
-  `langsmith==0.8.18` security floors; the application lock also retains
+  `langsmith==0.18.2` security floors; the application lock also retains
   `starlette==1.3.1`, `gitpython==3.1.58`, `pillow==12.3.0`, and
   `setuptools==83.0.0`, and the verification lock retains `msgpack==1.2.1`.
-  Dependency updates must keep the application and verification graphs aligned.
+  Both locks exclude `orjson` (CVE-2026-120506). Recreate existing virtual
+  environments from the new locks to remove packages left by older installs.
 - `make runtime-check` imports every reviewed direct application dependency.
 - `make smoke` launches a bounded headless Streamlit process and requires a
   healthy localhost endpoint without an API credential.

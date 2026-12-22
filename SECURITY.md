@@ -106,9 +106,10 @@ The application lock must keep `pillow` at 12.3.0 or newer because earlier
 versions contain reviewed image-processing advisories.
 The application lock must keep `setuptools` at 83.0.0 or newer because earlier
 versions contain reviewed packaging advisories.
-Both locks must keep `langsmith` at 0.8.18 or newer, and the verification lock
-must keep `msgpack` at 1.2.1 or newer, because earlier versions contain
-reviewed security advisories.
+Both locks must keep `langsmith` at 0.18.2 or newer and exclude `orjson`.
+LangSmith now uses `meteorjson` on CPython. No upstream `orjson` release
+fixes [CVE-2026-120506](https://github.com/advisories/GHSA-x24x-6cph-g679).
+The verification lock must keep `msgpack` at 1.2.1 or newer.
 Retrieval vector math should fail closed on malformed fixture vectors instead of
 silently truncating dimensions or dividing by zero.
 Small embedding fixtures should cap nearest-neighbor lookup to the available
