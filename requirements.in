@@ -1,25 +1,30 @@
 # Direct application dependencies for Python 3.12.
 # Reviewed transitive security floor required by the pinned OpenAI SDK.
-aiohttp==3.14.3
+aiohttp==3.14.5
+# Shared security pins for LangSmith, aiohttp and Requests.
+anyio==4.16.0
+certifi==2026.11.20
+multidict==6.9.1
+urllib3==2.8.1
 beautifulsoup4==4.14.3
-# Reviewed transitive security floor required by Streamlit.
-gitpython==3.1.58
+# Reviewed transitive security floor required by Beautiful Soup.
+soupsieve==4.1.6
 langchain-text-splitters==1.1.2
-# Reviewed transitive security floor required by langchain-core.
-langsmith==0.8.18
+# LangChain needs LangSmith. Use the release line that replaced orjson.
+langsmith==0.18.2
 matplotlib==3.10.9
 numpy==2.4.6
 openai==0.28.1
 pandas==3.0.3
 # Reviewed transitive security floor required by Matplotlib and Streamlit.
-pillow==12.3.0
+pillow==13.0.0
 requests==2.34.2
 scikit-learn==1.9.0
 seaborn==0.13.2
 # Reviewed transitive security floor required by spaCy and thinc.
-setuptools==83.0.0
+setuptools==84.2.1
 spacy==3.8.14
 # Reviewed transitive security floor required by Streamlit.
 starlette==1.3.1
-streamlit==1.58.0
+streamlit==1.67.0
 tiktoken==0.11.0

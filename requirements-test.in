@@ -1,11 +1,18 @@
 # Direct no-network verification dependencies for Python 3.12.
 # Reviewed transitive security floor required by the pinned OpenAI SDK.
-aiohttp==3.14.3
+aiohttp==3.14.5
+# Shared security pins for LangSmith, aiohttp and Requests.
+anyio==4.16.0
+certifi==2026.11.20
+multidict==6.9.1
+urllib3==2.8.1
 langchain-text-splitters==1.1.2
-# Reviewed transitive security floor required by langchain-core.
-langsmith==0.8.18
-# Reviewed transitive security floor required by pip-audit.
-msgpack==1.2.1
+# LangChain needs LangSmith. Use the release line that replaced orjson.
+langsmith==0.18.2
+# Reviewed security pins for pip-audit and its dependencies.
+filelock==4.7.0
+msgpack==1.2.4
+pip==26.3.1
 numpy==2.4.6
 openai==0.28.1
 pip-audit==2.10.0
@@ -13,4 +20,4 @@ pytest==9.0.3
 requests==2.34.2
 scikit-learn==1.9.0
 tiktoken==0.11.0
-uv==0.11.19
+uv==0.14.0

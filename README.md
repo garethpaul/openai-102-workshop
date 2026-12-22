@@ -49,7 +49,7 @@ Additional scan context:
 
 - Git
 - Python 3.12 for the workshop runtime and verification environments
-- `uv` 0.11.19 when regenerating the exact requirement locks
+- `uv` 0.14.0 when regenerating the exact requirement locks
 - An OpenAI API key supplied through local UI input or `OPENAI_API_KEY` when running API lessons
 
 ### Setup
@@ -84,11 +84,13 @@ The setup commands above are derived from repository files. Legacy mobile, Pytho
 - `make audit` checks every exact pin in both complete locks without rebuilding
   their universal dependency graphs. Hosted application validation separately
   installs the full application lock and runs `pip check`.
-- Both generated locks retain the reviewed `aiohttp==3.14.3` and
-  `langsmith==0.8.18` security floors; the application lock also retains
-  `starlette==1.3.1`, `gitpython==3.1.58`, `pillow==12.3.0`, and
-  `setuptools==83.0.0`, and the verification lock retains `msgpack==1.2.1`.
-  Dependency updates must keep the application and verification graphs aligned.
+- Both locks pin `aiohttp==3.14.5`, `anyio==4.16.0`, `certifi==2026.11.20`,
+  `langsmith==0.18.2`, `multidict==6.9.1` and `urllib3==2.8.1`.
+  The application also pins `starlette==1.3.1`, `pillow==13.0.0`,
+  `soupsieve==4.1.6` and `setuptools==84.2.1`. Verification uses
+  `filelock==4.7.0`, `msgpack==1.2.4` and `pip==26.3.1`.
+  Both locks exclude `orjson` (CVE-2026-120506). Recreate existing virtual
+  environments from the new locks to remove packages left by older installs.
 - `make runtime-check` imports every reviewed direct application dependency.
 - `make smoke` launches a bounded headless Streamlit process and requires a
   healthy localhost endpoint without an API credential.
