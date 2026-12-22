@@ -24,6 +24,12 @@
 - Updated both locks to `langsmith==0.18.2`, replacing the transitive
   `orjson` dependency with `meteorjson` on CPython. The baseline rejects
   any return of `orjson` to either lock (CVE-2026-120506).
+- Updated both locks to `aiohttp==3.14.5` and refreshed the audited AnyIO,
+  certifi, multidict and urllib3 pins. Verification now uses `msgpack==1.2.4`
+  and updated filelock, pip and uv releases.
+- Moved to Streamlit 1.67.0 to support `pillow==13.0.0` and dropped the
+  unused GitPython dependency. Updated Soup Sieve and `setuptools==84.2.1`.
+  The application audit still reports CVE-2026-137940 in Pillow.
 
 - Raised the application lock to `gitpython==3.1.58` from 3.1.50, clearing
   GHSA-3f7w-8rr8-f37f (high; unguarded git option forwarding in

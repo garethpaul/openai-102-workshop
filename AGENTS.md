@@ -80,10 +80,9 @@
 - Keep the Starlette resolver floor in `requirements.in` synchronized with the
   reviewed 1.3.1 application-lock security pin, and keep lock generation on
   the Makefile's public-PyPI lock and audit contract.
-- Keep the GitPython resolver floor in `requirements.in` synchronized with the
-  reviewed 3.1.58 application-lock security pin. Streamlit's own
-  `gitpython<4,>=3.0.7` range is too loose to hold the advisory floor on its
-  own, and the pin is mirrored in the static baseline's reviewed direct graph.
+- Streamlit 1.67 no longer requires GitPython. Keep it out of the application
+  lock while unused. If it becomes required again, review the security floor
+  and synchronize it across `requirements.in`, the lock and the static baseline.
 - Keep the `aiohttp`, `pillow`, and `setuptools` resolver floors in the `.in`
   files for the same reason. `make audit` must report no known vulnerabilities
   on both locks; treat any new advisory as a floor bump plus a baseline update.

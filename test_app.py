@@ -657,9 +657,9 @@ def test_new_transitive_security_floors_are_resolver_inputs():
 
     assert "langsmith==0.18.2" in application_inputs
     assert "langsmith==0.18.2" in test_inputs
-    assert "msgpack==1.2.1" in test_inputs
+    assert "msgpack==1.2.4" in test_inputs
     assert checker.count('"langsmith==0.18.2",') >= 2
-    assert '"msgpack==1.2.1",' in checker
+    assert '"msgpack==1.2.4",' in checker
     assert '"langsmith==0.8.9"' in checker
     assert '"msgpack==1.1.2"' in checker
 

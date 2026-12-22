@@ -93,23 +93,20 @@ or lesson code that sends data to APIs outside the visible exercise.
 Safe JSON embedding fixtures must fail closed on missing, malformed, non-UTF-8,
 or non-array data before nearest-neighbor training; active lessons and builds
 must not download or deserialize pickle fixtures.
-Both generated dependency locks must keep `aiohttp` at 3.14.3 or newer because
-3.14.2 and earlier are affected by multiple request-processing advisories.
-The application lock must also keep `starlette` at 1.3.1 or newer because
-1.2.1 is affected by request-processing advisories.
-The application lock must keep `gitpython` at 3.1.58 or newer because 3.1.56
-and earlier are affected by GHSA-3f7w-8rr8-f37f, which forwards unguarded git
-options through `IndexFile.checkout()` and `TagReference.create()` and enables
-arbitrary file overwrite and arbitrary file read; 3.1.50 was additionally
-affected by eleven further reviewed advisories.
-The application lock must keep `pillow` at 12.3.0 or newer because earlier
-versions contain reviewed image-processing advisories.
-The application lock must keep `setuptools` at 83.0.0 or newer because earlier
-versions contain reviewed packaging advisories.
+Both locks must keep `aiohttp` at 3.14.5 or newer. They also pin AnyIO,
+certifi, multidict and urllib3 to releases with the reviewed security fixes.
+The application lock must keep `starlette` at 1.3.1, `pillow` at 13.0.0,
+`soupsieve` at 4.1.6 and `setuptools` at 84.2.1 or newer. Streamlit 1.67
+supports Pillow 13 and no longer requires GitPython.
+Pillow 13.0.0 is still affected by
+[CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9).
+The workshop does not call ImageMath. Keep the advisory visible in the
+audit and update the lock when a fixed release is available.
 Both locks must keep `langsmith` at 0.18.2 or newer and exclude `orjson`.
 LangSmith now uses `meteorjson` on CPython. No upstream `orjson` release
 fixes [CVE-2026-120506](https://github.com/advisories/GHSA-x24x-6cph-g679).
-The verification lock must keep `msgpack` at 1.2.1 or newer.
+The verification lock must keep `msgpack` at 1.2.4 or newer and retain the
+reviewed filelock, pip and uv pins.
 Retrieval vector math should fail closed on malformed fixture vectors instead of
 silently truncating dimensions or dividing by zero.
 Small embedding fixtures should cap nearest-neighbor lookup to the available
